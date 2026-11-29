@@ -111,6 +111,18 @@ static void AddAtPosition(Node*& head, int value, int position) {
 	cout << "Node added at position " << position << ".\n";
 }
 
+void DeleteList(Node*& head) {
+    Node* current = head;
+
+    while (current != nullptr) {
+        Node* temp = current;
+        current = current->next;
+        delete temp;
+    }
+
+    head = nullptr;
+}
+
 int main() {
 	Node* head = GetNode();
 
@@ -165,5 +177,6 @@ int main() {
 
 	} while (choice != 0);
 
+	DeleteList(head);
 	return 0;
 }
